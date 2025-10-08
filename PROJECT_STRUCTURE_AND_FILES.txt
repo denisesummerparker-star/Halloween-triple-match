@@ -1,0 +1,207 @@
+===========================================================
+HALLOWEEN TRIPLE MATCH – FULL PROJECT BLUEPRINT
+===========================================================
+
+Repository: HalloweenTripleMatch  
+Author: Mr. White (assisted by Jesse – GPT Game Dev 😎)  
+Description: Halloween-themed triple-match mobile game for Pocket Code & GDevelop.
+
+-----------------------------------------------------------
+📁 FOLDER STRUCTURE
+-----------------------------------------------------------
+
+HalloweenTripleMatch/
+├─ README.md
+├─ LICENSE
+├─ .gitignore
+├─ ASSETS_PROMPTS/
+│  ├─ sprites_prompts.txt
+│  └─ background_prompt.txt
+├─ POCKET_CODE/
+│  ├─ pocketcode_setup.md
+│  └─ pocketcode_event_recipes.md
+├─ GDEVELOP/
+│  ├─ gdevelop_setup.md
+│  └─ gdevelop_events.md
+└─ EXPORT_NOTES/
+   └─ export_to_android.md
+
+-----------------------------------------------------------
+📄 README.md
+-----------------------------------------------------------
+
+# Halloween Triple Match
+
+Cute, bright, Halloween-themed "triple match" mobile game — tap items from a clutter into a tray, match 3 identical ones to clear.
+
+This repo contains:
+- Prompts for generating sprites & background (ASSETS_PROMPTS/)
+- Pocket Code instructions (POCKET_CODE/)
+- GDevelop setup and event logic (GDEVELOP/)
+- Android export guide (EXPORT_NOTES/)
+
+Use the prompts to generate your PNGs:
+- 9 sprites (128x128, bright, outlined, soft shadow)
+- 1 haunted night background (1280x1920)
+
+---
+
+## How to Use
+1. Follow `POCKET_CODE/pocketcode_setup.md` to build on Android.
+2. Follow `GDEVELOP/gdevelop_setup.md` to upgrade in browser.
+3. Export your APK with `EXPORT_NOTES/export_to_android.md`.
+
+---
+
+## Credits
+Made for **Mr. White**, guided by Jesse (GPT Game Dev).
+
+===========================================================
+📄 LICENSE (MIT)
+===========================================================
+
+MIT License
+
+Copyright (c) 2025
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions...
+
+===========================================================
+📄 .gitignore
+===========================================================
+
+# Ignore local or binary files
+*.apk
+*.aab
+.DS_Store
+Thumbs.db
+
+===========================================================
+📁 ASSETS_PROMPTS/sprites_prompts.txt
+===========================================================
+
+Use these prompts in Bing Create or DALL·E:
+
+cute cartoon Halloween [OBJECT] icon, bright colors, 128x128 px, solid [BACKGROUND COLOR], soft shadow, thin white outline, 2D flat sticker style
+
+PROMPTS:
+1) Pumpkin – orange bg
+2) Skull – purple bg
+3) Candy – lime green bg
+4) Cauldron – teal bg
+5) Ghost – light blue bg
+6) Eyeball – red bg
+7) Bat – dark blue bg
+8) Witch Hat – magenta bg
+9) Spider – yellow bg
+
+Tips:
+Save each as PNG (pumpkin.png, skull.png, etc.).
+Use transparent or solid color backgrounds.
+
+===========================================================
+📁 ASSETS_PROMPTS/background_prompt.txt
+===========================================================
+
+Prompt for your background:
+
+cute cartoon haunted night sky background, portrait 1280x1920 px, deep purple to black gradient, large glowing moon near top-center, soft stars, slight mist, dark ground silhouette at bottom, Halloween themed, clean and bright for mobile game, high contrast with colorful icons
+
+Save as: BG_HauntedNightSky_1280x1920.png
+
+===========================================================
+📁 POCKET_CODE/pocketcode_setup.md
+===========================================================
+
+# Pocket Code Setup (Android)
+
+1. Install Pocket Code from Google Play.
+2. New program → “Halloween Triple Match”.
+3. Import sprites & background.
+4. Create a Tray sprite (bottom of screen).
+5. Scatter sprites as clutter (top 2/3).
+
+Variables:
+- Global: TrayCount, PumpkinCount, SkullCount, CandyCount, etc.
+
+When [Pumpkin] tapped:
+- Glide to tray slot
+- Broadcast “AddToTray_Pumpkin”
+- If PumpkinCount = 3 → Broadcast “ClearPumpkin”
+
+When I receive “ClearPumpkin”:
+- Delete 3 Pumpkin clones in tray
+- Subtract 3 from TrayCount
+- Set PumpkinCount = 0
+- If RemainingObjects <= 0 → “You Win!”
+- If TrayCount >= 7 → “Game Over”
+
+===========================================================
+📁 POCKET_CODE/pocketcode_event_recipes.md
+===========================================================
+
+# Event Recipes
+
+Glide to Tray:
+- Brick: Glide to X, Y in 0.3s.
+
+Broadcast:
+- “AddToTray_[ObjectType]”
+
+Clone/Delete:
+- Clone for tray items.
+- Delete during Clear events.
+
+===========================================================
+📁 GDEVELOP/gdevelop_setup.md
+===========================================================
+
+# GDevelop Setup
+
+1. Visit https://editor.gdevelop.io
+2. New Project → Empty → Portrait 720x1280
+3. Import sprites & background.
+4. Create Tray sprite at bottom.
+5. Scatter tile sprites.
+6. Use global variables for TrayCount and each tile type.
+
+===========================================================
+📁 GDEVELOP/gdevelop_events.md
+===========================================================
+
+Example Event — Move to Tray:
+Condition:
+- Cursor/touch on Pumpkin + Left mouse released  
+Actions:
+- Create object Pumpkin_Tray at (Tray.X() + TrayCount * 100, Tray.Y() - 60)
+- +1 to TrayCount
+- +1 to PumpkinCount
+
+Example Event — Match Clear:
+Condition:
+- PumpkinCount >= 3  
+Actions:
+- Delete all Pumpkin_Tray
+- -3 from TrayCount
+- PumpkinCount = 0
+
+===========================================================
+📁 EXPORT_NOTES/export_to_android.md
+===========================================================
+
+# Exporting to Android (GDevelop Cloud Build)
+
+1. File → Export → Android
+2. Sign in to GDevelop.
+3. Use Cloud Build.
+4. Wait for APK link.
+5. Download & install.
+
+===========================================================
+END OF FILE
+===========================================================
